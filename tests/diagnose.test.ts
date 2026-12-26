@@ -60,6 +60,7 @@ describe.each(EVERY)('%s', (_, spec: EngineSpec) => {
       ['fuelPump', `${all} running lean`],
       ['boot', `${two} running lean`],
       ['rings', 'breather'],
+      ['camChain', 'cam chain'],
       ['tightEx', spec.cylinders > 1 ? 'exhaust valve on cylinder 1 is not closing' : 'exhaust valve is not closing'],
     ].filter(([id]) => faultsOf(spec).some(([has]) => has === id)))('%s shows at idle', (id, text) => {
       expect(signs(withFault(id))).toContain(text);

@@ -18,6 +18,7 @@ Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is 
 - `bash tools/run.sh idle ok sync boot` – 25 s of idle under each fault: stalls, range, mixture
 - `bash tools/run.sh render-audio <dir>` – WAVs of idle, 4000, WOT, loose valves, blips, starting
 - Put `ENGINE=cbr600f3` in front of `probe.sh` or `run.sh` for another engine. Without it they use the CB500
+- `bash tools/run.sh replay <speeds.json> <out.wav> [tensioner wear] [loose:1in:0.42 ...]` – rides an engine through a list of speeds and records it
 - `node tools/drive.mjs <url> <outDir> <steps.json> [WxH]` – drives the page in Chrome and screenshots it.
   Step format is in the file's first line. Also takes a `file:///.../dist/index.html` URL, and `?engine=<id>` on either
 - `node tools/check-sound.mjs [url] [chrome|edge]` – fails if the built page is silent. Run it after every build that touches
@@ -33,7 +34,7 @@ Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is 
   the full models for the page. TypeScript complains if an engine is in one and not the other
 - `src/sim/` – pure physics, no DOM and no Three.js, any number of cylinders. `spec.ts` says what an engine must supply;
   `engine.ts` steps at most one crank degree at a time; `tune.ts` holds controls, adjustments and the `FAULTS` registry;
-  `diagnose.ts` turns state into symptoms; `rider.ts` works throttle, clutch and gear pedal between the keys and the engine
+  `chain.ts` finds where a slack cam chain snaps tight; `diagnose.ts` turns state into symptoms; `rider.ts` works throttle, clutch and gear pedal between the keys and the engine
 - `src/audio/` – `synth.ts` (DSP, pure), `worklet.ts` (wrapper), `state.ts` (Engine → SynthState), `player.ts`
 - `src/scene/` – geometry and strip-down, shared by all engines. `assembly.ts` is the part registry, `model.ts` the
   `BUILDERS` that draw the parts, `layout.ts` what an engine's coordinates must cover, `flows.ts` the coloured particles.
@@ -61,6 +62,7 @@ Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is 
 - Cam lobes are generated from the same lift table the physics uses. Never model them separately.
 - Physics and sound are always real time. Only the picture is slowed (`Bench.slow`): it advances its own
   crank angle and looks up gas state, flow and shake in the per-cycle traces.
+- `docs/noise-hunt/` is a real CB500's tick traced from a phone recording. The cam chain rattle in `synth.ts` and `chainSlaps` is set from it.
 - Values with no source are marked `est` in the engine's `spec.ts`, and "(estimated)" in the UI. Keep doing that.
   `spec.est` lists the adjustable figures the Adjust and Symptoms tabs must not present as Honda's.
 - Changing between stand, road and dyno from the page goes through `Rider.moveTo`, which finds neutral first. In gear on the stand the engine

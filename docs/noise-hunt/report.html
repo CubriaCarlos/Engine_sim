@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tick in the CB500</title>
+<style>
+@font-face { font-family: "Barlow SC"; font-weight: 400; src: url("fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow SC"; font-weight: 600; src: url("fonts/barlow-600.woff2") format("woff2"); }
+:root { color-scheme: light; --paper: #f6f7f3; --paper-2: #e7ebe2; --ink: #1c2421; --ink-2: #55615b; --line: #cdd4c9; --green: #2f5a50; --deep: #1b2925; --red: #c8102e; --amber: #e39a0b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.1875rem/1.55 "Barlow SC", "Segoe UI", sans-serif; }
+.col { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.wide { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2, h3 { font-weight: 600; line-height: 1.12; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); letter-spacing: -.01em; }
+h2 { font-size: 2rem; margin: 4.5rem 0 1rem; }
+h3 { font-size: 1.4rem; margin: 0 0 .4rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--green); }
+b { font-weight: 600; }
+.top { background: var(--deep); color: var(--paper); padding: 4rem 0 3.5rem; }
+.top p { max-width: 40rem; font-size: 1.35rem; line-height: 1.45; margin: 1.4rem 0 0; }
+.top .fine { font-size: 1.05rem; color: #b8c4bd; }
+
+/* The cycle strip */
+.bench { background: var(--deep); color: var(--paper); padding: 0 0 3rem; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.clips button { font: inherit; text-align: left; color: inherit; background: #2a3b36; border: 2px solid transparent; border-radius: 4px; padding: .7rem .9rem; cursor: pointer; line-height: 1.25; }
+.clips button small { display: block; color: #b8c4bd; font-size: .95rem; margin-top: .2rem; }
+.clips button:hover { background: #35493f; }
+.clips button[aria-pressed=true] { border-color: var(--amber); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.speed { display: flex; gap: .6rem; align-items: center; margin: 0 0 1.4rem; }
+.speed input { width: 1.15rem; height: 1.15rem; accent-color: var(--amber); }
+.strip { position: relative; --label: 15rem; }
+.row { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; min-height: 2.3rem; border-top: 1px solid #35493f; }
+.row > span { padding-right: 1rem; line-height: 1.2; }
+.row.out > span { color: #93a19a; }
+.track { position: relative; height: 1.1rem; }
+.track i { position: absolute; top: 0; bottom: 0; background: #6f8078; border-radius: 2px; min-width: 5px; }
+.fits .track i { background: #7fc9b0; }
+.track i.faint { opacity: .4; }
+.over { position: absolute; top: 0; bottom: 1.6rem; left: var(--label); right: 0; pointer-events: none; }
+.band { position: absolute; top: 0; bottom: 0; left: 73.61%; width: 10.42%; background: rgb(200 16 46 / .38); }
+.cursor { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--amber); opacity: 0; }
+.cursor.on { opacity: 1; }
+.scale { display: grid; grid-template-columns: var(--label) 1fr; height: 1.6rem; font-size: .95rem; color: #b8c4bd; border-top: 1px solid #35493f; }
+.scale div { position: relative; }
+.scale em { position: absolute; font-style: normal; transform: translateX(-50%); }
+.scale em:first-child { transform: none; }
+.scale em:last-child { transform: translateX(-100%); }
+.key { margin: 1rem 0 0; color: #b8c4bd; font-size: 1.05rem; max-width: 44rem; }
+.key b { color: #ff8e9b; }
+@media (max-width: 40rem) { .strip { --label: 8.5rem; } .row { font-size: 1rem; min-height: 2.7rem; } }
+
+figure { margin: 1.5rem 0 2rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+figcaption { color: var(--ink-2); font-size: 1.05rem; margin-top: .5rem; max-width: 44rem; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.steps > li { counter-increment: s; position: relative; padding: 0 0 2.6rem 3.6rem; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: -.15rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--green); color: var(--paper); font-weight: 600; display: grid; place-items: center; }
+.steps > li::after { content: ""; position: absolute; left: 1.05rem; top: 2.5rem; bottom: .4rem; width: 2px; background: var(--line); }
+.steps > li:last-child::after { display: none; }
+.wrong { border-left: 4px solid var(--amber); padding: .1rem 0 .1rem 1rem; margin: 0 0 1rem; }
+.scroll { overflow-x: auto; margin: 0 0 1rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .9rem .45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.3; }
+th { font-weight: 600; }
+td.n, th.n { text-align: right; }
+.off { color: var(--red); font-weight: 600; }
+.checks > li { margin-bottom: .8rem; }
+footer { margin: 4rem 0 3rem; color: var(--ink-2); font-size: 1.05rem; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wide">
+  <h1>The tick in the CB500</h1>
+  <p>The tick comes once every two turns of the crank, which points to the top of the engine: cams, chain and valves. It is not all the valves. The best match is a <b>cam chain gone slack because its tensioner is tired</b>. One cylinder's loose valves are still possible, and a feeler gauge will settle it.</p>
+  <p class="fine">Worked out on 26 December 2026 from a 2 min 20 s phone recording and this project's simulator. Nobody has opened the engine yet.</p>
+</div></header>
+
+<section class="bench" aria-label="Listen and compare"><div class="wide">
+  <div class="clips" id="clips"></div>
+  <label class="speed"><input type="checkbox" id="slow"> Play at quarter speed, to see each tick land</label>
+  <div class="strip" id="strip">
+    <div class="over"><div class="band"></div><div class="cursor" id="cursor"></div></div>
+  </div>
+  <p class="key">One full engine cycle, two crank turns, from left to right. The <b>red band</b> is where your tick falls, 530 to 605 degrees. Green bars are noises that would fall inside it, grey ones would not. The valve angles come from the simulator, whose cam timing is an estimate.</p>
+</div></section>
+
+<main>
+<div class="col">
+<h2>How the sound gave it away</h2>
+<p>These are the steps in the order they happened, wrong turns included.</p>
+</div>
+
+<div class="col"><ol class="steps">
+<li><h3>Look at the whole recording</h3>
+<p>A spectrogram draws sound as a picture: time across, pitch upwards, brightness for loudness. The start, the two pulls to 4,000 rpm and each trip to about 2,000 all show. So does the ticking, as thin vertical lines while it idles.</p>
+<figure><img src="1-recording.png" alt="Spectrogram of the 140 second recording, with the engine speed read from it underneath"><figcaption>Your recording, and the engine speed I read out of it. The ticking is clearest in the shaded stretches.</figcaption></figure></li>
+
+<li><h3>Count the ticks</h3>
+<p>With everything below 4.5 kHz filtered away, the ticks stand alone. At warm idle one comes every 105 thousandths of a second. That is one per <b>two</b> crank turns at 1,140 rpm.</p>
+<p>In a four-stroke only two things keep that pace: the camshafts with all they drive, and whatever a cylinder does once per cycle. The alternator, clutch basket, balancer and primary gears turn faster, so none of them can be the source.</p>
+<figure><img src="2-one-second.png" alt="One second of sound with ten evenly spaced ticks"><figcaption>One second, starting at 2:00. Grey is everything, colour is what is left above 4.5 kHz.</figcaption></figure></li>
+
+<li><h3>Check the rev counter</h3>
+<p>All of that depends on having the revs right. A faint whine in the recording follows them, and in the steadiest stretch it sings <b>37.99</b> times per crank turn. The gear on the end of a CB500's crank has 38 teeth. The revs are right.</p></li>
+
+<li><h3>Find the tick's place in the cycle</h3>
+<p>That gear whine is also a speedometer for the crank. An idling twin slows into each compression and jumps after each firing, and the whine's pitch wobbles with it. Matching the wobble to the simulator's crank shows which cylinder is doing what at the moment of each tick.</p>
+<figure><img src="3-crank-angle.png" alt="Pitch of the gear whine over one cycle above, loudness of the tick over the same cycle below"><figcaption>Above, the whine rises and falls with crank speed in your engine; the dashed line is the simulator's. Below, the tick in the same cycle. Average of 60 cycles.</figcaption></figure>
+<div class="wrong"><p>I first read 495 to 535 degrees by eye and suspected cylinder 2's intake valves opening. A proper fit gave 558, 576 and 606 in three stretches. My methods disagree by more than I first admitted, so the honest range is 530 to 605.</p></div>
+<p>Even that wide range clears several suspects. Piston slap and rod knock would come near 0 or 180 degrees. A leaking exhaust joint would puff at 100 to 135 or 280 to 315.</p></li>
+
+<li><h3>Put your theory to the simulator</h3>
+<p>With every valve loose, the simulator ticks nine times per cycle, five of them loudly. Listen to it above: a sewing machine. Your engine ticks once. So it is not the valves in general. Loose valves on a single cylinder did land close, and stayed on the list.</p></li>
+
+<li><h3>Ask whether the ticks are identical</h3>
+<p>A valve lands on the same seat the same way every time. A slack chain never slaps the same way twice. As a control I hid perfectly identical fake ticks in your own recording and measured both.</p>
+<div class="scroll"><table>
+<tr><th>At 1:58 to 2:05</th><th class="n">Your ticks</th><th class="n">Identical fakes</th><th class="n">No tick</th></tr>
+<tr><td>Loudness, quiet ones to loud ones</td><td class="n">8.5 dB</td><td class="n">1.0 dB</td><td class="n">4.9 dB</td></tr>
+<tr><td>Likeness from one to the next, 1 = the same</td><td class="n">0.32</td><td class="n">0.69</td><td class="n">0.30</td></tr>
+<tr><td>Likeness after phone-style compression</td><td class="n"></td><td class="n">0.46</td><td class="n"></td></tr>
+</table></div>
+<div class="wrong"><p>I nearly oversold this. Phone compression blurs even identical ticks, and two loose valves landing a fraction of a millisecond apart score 0.34, the same as yours. It makes one clean strike unlikely. It does not clear a pair.</p></div></li>
+
+<li><h3>Teach the simulator a slack chain</h3>
+<p>It had no such thing, so I added it. Once a valve is past full lift, its spring pushes the cam ahead of the chain. A good tensioner holds the chain taut. A tired one lets it hang, until the next valve pushes back and it snaps tight.</p>
+<p>From the cams already in the simulator, the hardest snap comes out at <b>557 degrees</b>. I did not choose that number, and it is inside your red band.</p></li>
+
+<li><h3>Ride it through your recording</h3>
+<p>The simulated engine then followed your 140 seconds: cold start, choke, every rev, clutch pulled in. It stayed within 88 rpm of yours on average.</p>
+<div class="wrong"><p>It stalled twice first. One stall was my clumsy throttle. The other was flooding: the simulator warms up ten times faster than life, so full choke was too much after 20 seconds. It needed less choke and a slower warm-up.</p></div>
+<div class="wrong"><p>The first comparison was useless too. A real engine whirs all the time and the simulator hardly does, so its ticks stood out absurdly. For the clips here, your own engine's whir is laid under the simulated ones.</p></div></li>
+
+<li><h3>Compare them blind</h3>
+<p>The same measurements on every sound, with nothing told to the program about which is which.</p>
+<figure><img src="4-match.png" alt="Loudness over one cycle for the real engine and three simulated ones"><figcaption>Loudness above 5.5 kHz over one cycle, lined up on the loudest tick. Loose valves tick twice, once opening and once shutting. Yours ticks once and rings on.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Warm idle</th><th class="n">Your CB500</th><th class="n">Worn tensioner</th><th class="n">Loose intakes, cyl 1</th></tr>
+<tr><td>Tick over the background</td><td class="n">13.9 dB</td><td class="n">13.4 dB</td><td class="n">15.5 dB</td></tr>
+<tr><td>Next loudest tick in the cycle</td><td class="n">2.9 dB</td><td class="n">2.4 dB</td><td class="n off">12.4 dB</td></tr>
+<tr><td>Loudness, quiet ones to loud ones</td><td class="n">9.0 dB</td><td class="n">8.4 dB</td><td class="n off">5.3 dB</td></tr>
+<tr><td>Still ringing 5 ms later</td><td class="n">4 dB</td><td class="n">3 dB</td><td class="n off">−1 dB</td></tr>
+<tr><td>Louder warm (1:58) than cold (0:35)</td><td class="n">7.3 dB</td><td class="n">5.3 dB</td><td class="n off">−0.5 dB</td></tr>
+</table></div></li>
+</ol></div>
+
+<div class="col">
+<h2>How sure is this?</h2>
+<p>That the tick runs at camshaft speed, and is one event rather than many: very sure. That it is the chain rather than one cylinder's valves: more likely than not, no more.</p>
+<ul>
+<li><b>I tuned the chain rattle to your recording.</b> Its loudness, tone, ringing, unevenness and warm-up trend match because I set them. Its angle, and that there is one loud snap with only a faint second, came from the cams.</li>
+<li><b>The simulator's valve ticks are simple.</b> They open nearly as loudly as they shut and always sound alike. A real loose valve may open more quietly, which would look more like your engine.</li>
+<li><b>It gets louder as it warms.</b> That suits a chain losing its cushion of thick oil. Exhaust valve clearances shrink with heat, so loose exhaust valves should get quieter. Loose intake valves are harder to exclude.</li>
+<li><b>Above about 2,000 rpm the engine drowns the tick</b>, so the pulls to 4,000 say nothing either way.</li>
+</ul>
+
+<h2>What to check on the bike</h2>
+<ol class="checks">
+<li><b>Listen up close.</b> Warm idle, with a long screwdriver or a cheap mechanic's stethoscope, clear of the fan and exhaust. Compare the tensioner, behind the middle of the cylinders, with the head cover above each valve. The louder place is your answer.</li>
+<li><b>Measure the valve clearances, stone cold.</b> Intake 0.16 ± 0.02 mm, exhaust 0.25 ± 0.02 mm. Look hardest at the intakes of the cylinder that fires first and the exhausts of the other. If a pair there is clearly loose, that is the tick, and I was wrong about the chain.</li>
+<li><b>If the clearances are good, look at the tensioner.</b> Its plunger should not push back by hand. Check the chain and guides while you are there. Do not turn the engine with the tensioner out: the chain can jump a tooth.</li>
+</ol>
+<p>I would do this soon rather than ride on it for months. If it gets suddenly louder, or stays loud above idle, stop and look first. A chain that jumps can put valves into pistons.</p>
+
+<h2>What changed in the simulator</h2>
+<ul>
+<li>A new fault in the Symptoms tab, <b>Tired cam chain tensioner</b>, and a Tensioner wear setting in the Adjust tab. It works on all five engines.</li>
+<li>A healthy engine sounds exactly as it did before.</li>
+<li><code>tools/replay.ts</code> rides any engine through a list of speeds and records it.</li>
+</ul>
+<footer><p>The raw notes are in <a href="notebook.md">notebook.md</a>. The whole simulated ride, to play beside your recording: <a href="audio/sim-whole-ride.m4a">sim-whole-ride.m4a</a>.</p></footer>
+</div>
+</main>
+
+<script>
+/*TICKS*/const TICKS = {"real":{"deg":565,"at":[-0.0417,0.053,0.1477,0.2487,0.3423,0.4403,0.5293,0.6277,0.714,0.8067,0.899,0.999,1.0933,1.1883,1.2797,1.38,1.4723,1.5643,1.664,1.7587,1.859,1.9627,2.061,2.1563,2.2547,2.3507,2.451,2.5473,2.6467,2.747,2.846,2.9467,3.0563,3.154,3.2537,3.3543,3.4547,3.559,3.6573,3.7693,3.8783,3.9823,4.0903,4.1927,4.2863,4.3913,4.4847,4.5983,4.709,4.8187,4.9253,5.0293,5.1297,5.2357,5.3433,5.455,5.5607,5.6593,5.768,5.8793,5.988,6.0973,6.2033,6.3017,6.403,6.504,6.6187,6.7237,6.8277,6.9293,7.0353]},"chain":{"deg":0,"at":[-0.1255,-0.0315,0.0605,0.1545,0.2518,0.3505,0.4458,0.5412,0.6385,0.7365,0.8355,0.9348,1.0345,1.1338,1.2335,1.3302,1.4268,1.5242,1.6222,1.7212,1.8205,1.9198,2.0188,2.1185,2.2185,2.3188,2.4195,2.5208,2.6222,2.7222,2.8215,2.9208,3.0202,3.1202,3.2205,3.3205,3.4202,3.5205,3.6208,3.7212,3.8215,3.9225,4.0235,4.1235,4.2242,4.3242,4.4238,4.5242,4.6255,4.7262,4.8265,4.9262,5.0268,5.1275,5.2282,5.3302,5.4335,5.5345,5.6352,5.7362,5.8372,5.9382,6.0385,6.1378,6.2368,6.3365,6.4358,6.5355,6.6355,6.7358,6.8358,6.9362,7.0368,7.1378]},"valve":{"deg":0,"at":[-0.1652,-0.0768,0.0188,0.1168,0.2095,0.3065,0.4048,0.5038,0.6028,0.7022,0.8015,0.9012,1.0005,1.1002,1.1968,1.2945,1.3935,1.4938,1.5935,1.6928,1.7922,1.8912,1.9902,2.0888,2.1885,2.2882,2.3875,2.4868,2.5868,2.6868,2.7875,2.8885,2.9905,3.0925,3.1928,3.2918,3.3908,3.4898,3.5898,3.6898,3.7898,3.8898,3.9902,4.0905,4.1908,4.2915,4.3922,4.4932,4.5932,4.6935,4.7932,4.8932,4.9942,5.0965,5.1988,5.3002,5.3998,5.5002,5.6005,5.7005,5.8008,5.9018,6.0032,6.1042,6.2055,6.3075,6.4095,6.5108,6.6105,6.7095,6.8088,6.9082,7.0075,7.1075]},"all":{"deg":0,"at":[-0.1155,-0.0165,0.0785,0.1768,0.2765,0.3772,0.4778,0.5785,0.6792,0.7792,0.8788,0.9792,1.0798,1.1805,1.2815,1.3812,1.4805,1.5812,1.6815,1.7835,1.8835,1.9835,2.0838,2.1838,2.2835,2.3835,2.4832,2.5835,2.6828,2.7822,2.8818,2.9835,3.0838,3.1842,3.2845,3.3852,3.4855,3.5855,3.6852,3.7852,3.8852,3.9855,4.0855,4.1858,4.2858,4.3865,4.4868,4.5872,4.6878,4.7885,4.8892,4.9898,5.0902,5.1905,5.2912,5.3922,5.4938,5.5955,5.6965,5.7982,5.9002,6.0005,6.1008,6.2015,6.3022,6.4028,6.5038,6.6052,6.7062,6.8075,6.9082,7.0085,7.1088]},"healthy":{"deg":0,"at":[-0.1255,-0.0315,0.0605,0.1545,0.2518,0.3505,0.4458,0.5412,0.6385,0.7365,0.8355,0.9348,1.0345,1.1338,1.2335,1.3302,1.4268,1.5242,1.6222,1.7212,1.8205,1.9198,2.0188,2.1185,2.2185,2.3188,2.4195,2.5208,2.6222,2.7222,2.8215,2.9208,3.0202,3.1202,3.2205,3.3205,3.4202,3.5205,3.6208,3.7212,3.8215,3.9225,4.0235,4.1235,4.2242,4.3242,4.4238,4.5242,4.6255,4.7262,4.8265,4.9262,5.0268,5.1275,5.2282,5.3302,5.4335,5.5345,5.6352,5.7362,5.8372,5.9382,6.0385,6.1378,6.2368,6.3365,6.4358,6.5355,6.6355,6.7358,6.8358,6.9362,7.0368,7.1378]}};/*END*/
+const CLIPS = [
+  ['real', 'Your CB500', 'From 1:58, warm idle'],
+  ['chain', 'Worn tensioner', 'Simulated. The best match'],
+  ['valve', 'Loose intakes, cyl 1', 'Simulated. Ticks twice'],
+  ['all', 'All valves loose', 'Simulated. Your first theory'],
+  ['healthy', 'Healthy', 'Simulated. For reference'],
+];
+// Label, does it fit, bars as [from, to, faint]
+const ROWS = [
+  ['Cam chain snaps tight', 1, [[552, 562], [106, 116, 1], [333, 343, 1]]],
+  ['Exhaust valves shut, cylinder 2', 1, [[550, 583]]],
+  ['Intake valves shut, cylinder 1', 1, [[584, 618]]],
+  ['Intake valves open, cylinder 2', 0, [[490, 524]]],
+  ['Exhaust joint leaks', 0, [[101, 134], [281, 314]]],
+  ['Piston slap or rod knock', 0, [[0, 25], [180, 205]]],
+];
+const $ = (id) => document.getElementById(id);
+const pc = (deg) => `${(deg / 720) * 100}%`;
+const strip = $('strip');
+for (const [name, fits, bars] of ROWS) {
+  const row = document.createElement('div');
+  row.className = `row ${fits ? 'fits' : 'out'}`;
+  row.innerHTML = `<span>${name}</span><div class="track">${bars.map(([a, b, f]) => `<i class="${f ? 'faint' : ''}" style="left:${pc(a)};width:${pc(b - a)}"></i>`).join('')}</div>`;
+  strip.append(row);
+}
+const scale = document.createElement('div');
+scale.className = 'scale';
+scale.innerHTML = `<span></span><div>${[0, 180, 360, 540, 720].map((d) => `<em style="left:${pc(d)}">${d}°</em>`).join('')}</div>`;
+strip.append(scale);
+
+let now = null;
+const cursor = $('cursor');
+const setSpeed = (a) => { a.preservesPitch = true; a.playbackRate = $('slow').checked ? 0.25 : 1; };
+const buttons = CLIPS.map(([id, name, note]) => {
+  const audio = new Audio(`audio/${id}.m4a`);
+  audio.loop = true;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `${name}<small>${note}</small>`;
+  b.onclick = () => {
+    const was = now;
+    if (now) { now.audio.pause(); now.b.setAttribute('aria-pressed', 'false'); now = null; }
+    if (was?.audio === audio) return;
+    now = { id, audio, b };
+    setSpeed(audio);
+    audio.currentTime = 0;
+    audio.play().catch(() => (b.querySelector('small').textContent = 'This clip is missing from the audio folder'));
+    b.setAttribute('aria-pressed', 'true');
+  };
+  $('clips').append(b);
+  return b;
+});
+$('slow').onchange = () => now && setSpeed(now.audio);
+(function frame() {
+  const t = now && TICKS[now.id];
+  let on = false;
+  if (t && !now.audio.paused) {
+    const s = now.audio.currentTime;
+    const i = t.at.findIndex((x, k) => x <= s && t.at[k + 1] > s);
+    if (i >= 0) {
+      cursor.style.left = pc((t.deg + (720 * (s - t.at[i])) / (t.at[i + 1] - t.at[i])) % 720);
+      on = true;
+    }
+  }
+  cursor.classList.toggle('on', on);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -42,6 +42,7 @@ export const SIGNS: Record<string, Rule> = {
     valves(e, (l, side, c) => (l <= 0 ? say('bad', `${e.cyl.length > 1 ? `An ${NAME[side]} valve on cylinder ${c + 1}` : `The ${NAME[side]} valve`} is not closing fully at this temperature. Compression leaks past it.`) : null)),
   noisy: (e) =>
     cruising(e) ? valves(e, (l, side) => (l > e.spec.lash[side].nominal + 0.08 ? say('warn', 'Sharp ticking from the head, in step with the cams.') : null)) : null,
+  camChain: (e) => (cruising(e) && e.chainSlaps().length ? say('warn', 'Rattling tick from the cam chain tunnel, different every time. It gets louder as the oil warms.') : null),
   lean: (e) => {
     const who = cruising(e) && which(e, (c) => c.afr > 15.7 && c.afr < 60);
     return who ? say('warn', `${who} running lean, ${worst(e, (c) => (c.afr < 60 ? c.afr : 0)).toFixed(1)} to 1.`) : null;

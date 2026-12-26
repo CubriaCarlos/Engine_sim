@@ -1,6 +1,6 @@
 # Status
 
-Five engines on one simulator, 24 December 2026. Tests: 341 passing, the shared ones on every engine. Not under git yet.
+Five engines on one simulator, 26 December 2026. Tests: 362 passing, the shared ones on every engine. Under git, not on GitHub yet.
 
 ## Engines
 | Folder in `src/engines/` | Layout | Parts | Data quality |
@@ -14,6 +14,17 @@ Five engines on one simulator, 24 December 2026. Tests: 341 passing, the shared 
 The carburetted CB600F Hornet and CBF600 are built on the F3's engine, but the model and its tune are the F3's. They would
 each need their own folder with their own cams, compression, carburettors and exhaust. The later injected CBF600 is a
 different engine (67 × 42.5 mm).
+
+### Cam chain slack
+- **New fault, on every engine:** a tired cam chain tensioner. Past full lift the valve springs push the cams ahead of their chain. What the
+  tensioner cannot hold goes slack and snaps tight when the next lobe pushes back. `src/sim/chain.ts` works out where from the cam lobes.
+- **It came from a real bike.** The owner's CB500 ticks once per cycle at warm idle. `docs/noise-hunt/report.html` tells how the recording was
+  read. The tensioner is the best match, one cylinder's loose valves are still possible, and nobody has opened the engine yet.
+- **Tuned to that recording:** the rattle's loudness, tone, length, unevenness and how cold oil hushes it. Not tuned: its angle, 557 degrees, against
+  530 to 605 measured. How much the tensioner has to lose before it lets go is a guess, and so are the valve springs.
+- A healthy engine sounds the same as before, to the bit.
+- **What the recording also showed:** a real engine whirs all the time, louder with revs, and the simulated one hardly does above 3 kHz. The primary
+  gears do sing at 38 and 76 per crank turn, as a band of noise and not as a pure tone.
 
 ### Pedals
 - **Drawn on the four bikes:** the gear pedal on the left with its rod, shaft, claw and the sprung roller that holds each gear, and the
@@ -107,7 +118,7 @@ recordings are not of these engines.
   plate gaps are drawn from the simulated values, optionally ten times life size.
 - **Sound.** Built from the simulated exhaust and intake flow, plus valve ticks from clearance, starter, clutch rattle and
   slip, fan, knock and backfires.
-- **Bench.** Every adjustment in the Adjust tab feeds the physics. Nine to eleven ready-made faults,
+- **Bench.** Every adjustment in the Adjust tab feeds the physics. Ten to twelve ready-made faults,
   depending on the engine, plus a mystery one to diagnose.
 - **Loads.** On its stand with the wheel in the air, on the road with the bike's mass, and a dyno brake. Gears and brakes work on the first two.
 
@@ -220,7 +231,8 @@ in `src/scene/stage.ts`, then cooling fins in `bottom.ts` and `top.ts`.
 
 ## Next ideas
 1. Lower the picture quality by itself when the frame rate drops, for integrated graphics.
-2. Listen to each next to a recording of the real one and tune the exhaust.
+2. Listen to each next to a recording of the real one and tune the exhaust. For the CB500 there is one now: add its mechanical whir first.
+   `tools/replay.ts` rides the sim through a recording's engine speeds.
 3. Replace the estimates with workshop manual figures.
 4. Dyno sweep that draws the torque and power curve, so jetting changes can be compared.
 5. Compression tester and vacuum gauges as tools for the mystery faults.

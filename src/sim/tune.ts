@@ -43,6 +43,8 @@ export interface Tune {
   blowby: number[];
   timing: number;
   balancerTeeth: number;
+  /** Grip the cam chain tensioner has lost, 0 to 1. */
+  chainWear: number;
   freePlay: number;
   plateWear: number;
   springs: number;
@@ -75,6 +77,7 @@ export const stockTune = ({ fireAt, lash, stock, pair, jets = NO_JETS }: EngineS
   blowby: fireAt.map(() => 0),
   timing: 0,
   balancerTeeth: 0,
+  chainWear: 0,
   freePlay: stock.clutchFreePlay,
   plateWear: 0,
   springs: 1,
@@ -165,6 +168,11 @@ export const FAULTS: Record<string, Fault> = {
       c.in = pair.map((k) => lash.in.nominal + 0.26 - 0.04 * k);
       c.ex = pair.map((k) => lash.ex.nominal + 0.27 - 0.04 * k);
     }),
+  },
+  camChain: {
+    label: 'Tired cam chain tensioner',
+    hint: 'A rattling tick at half crank speed that grows as the oil warms. Easily taken for a loose valve.',
+    apply: (t) => (t.chainWear = 0.5),
   },
   sync: {
     label: (s) => (s.jets ? 'Carburettors out of sync' : 'Throttle bodies out of sync'),

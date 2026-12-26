@@ -80,6 +80,11 @@ export function adjusters(spec: EngineSpec): Record<string, AdjusterGroup> {
         ...each('bootLeak', 'Split in boot', 'boots', { min: 0, max: 4, step: 0.1, show: (v) => `${v.toFixed(1)} mm²` }),
       ],
     },
+    chain: {
+      label: 'Cam chain', view: 'valves',
+      note: 'The valve springs push the cams ahead of their chain twice or more per cycle. A tired tensioner lets it go slack, and it snaps tight again.',
+      items: [one('chainWear', 'Tensioner wear', 'tensioner', { min: 0, max: 1, step: 0.05, show: pct })],
+    },
     bottom: {
       label: teeth.balancer ? 'Ignition, rings and balancer' : 'Ignition and rings', view: 'bottom',
       note: 'Timing shifts the spark against the standard curve. Retarded is negative.',

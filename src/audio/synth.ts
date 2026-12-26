@@ -19,6 +19,8 @@ export interface SynthState {
   tone: { header: number; can: number; body: number[]; airbox: number[] };
   /** Per valve: cycle angle at which it takes up lash / seats, and how hard. */
   ticks: { at: number; amp: number }[];
+  /** Cycle angles at which a slack cam chain snaps tight, and how hard. */
+  slaps: { at: number; amp: number }[];
   throttle: number;
   silencer: boolean;
   headers: boolean;
@@ -106,6 +108,10 @@ export class Synth {
   private dcX = 0;
   private dcY = 0;
   private tickEnv = 0;
+  private slapEnv = 0;
+  private slapTail = 0;
+  private links: Reson[];
+  private linksLp: LowPass;
   private bangEnv: number[] = [];
   private popEnv = 0;
   private pingEnv = 0;
@@ -129,11 +135,17 @@ export class Synth {
     this.muffle2 = new LowPass(sr, 1500);
     this.boxLp = new LowPass(sr, 1800);
     this.head = [new Reson(sr, 2900, 9), new Reson(sr, 4700, 12), new Reson(sr, 6900, 10)];
+    // Tone, length and unevenness of a slap were measured on a recording of a CB500: see docs/noise-hunt.
+    this.links = [new Reson(sr, 2300, 1.6), new Reson(sr, 6500, 2.5), new Reson(sr, 8300, 4)];
+    this.linksLp = new LowPass(sr, 5000);
     this.block = [new Reson(sr, 540, 5), new Reson(sr, 1180, 7), new Reson(sr, 1950, 8)];
     this.pingR = new Reson(sr, 7350, 30);
     this.noiseLp = new LowPass(sr, 3200);
     this.casing = [new Reson(sr, 760, 1.6), new Reson(sr, 1500, 1.8), new Reson(sr, 2700, 2)];
   }
+
+  /** Crank angle the sound has reached, 0 to 720. */
+  get angle(): number { return this.theta; }
 
   update(s: SynthState): void {
     if (!this.s) {
@@ -246,6 +258,21 @@ export class Synth {
         const crossed = wrapped ? t.at >= before || t.at < th : t.at >= before && t.at < th;
         if (crossed) this.tickEnv = Math.min(3, this.tickEnv + t.amp);
       }
+      let slap = 0;
+      for (const t of s.slaps) {
+        if (!(wrapped ? t.at >= before || t.at < th : t.at >= before && t.at < th)) continue;
+        // No two are alike: some 3 dB up or down each time.
+        const amp = t.amp * Math.exp(0.45 * (this.noise() + this.noise()));
+        this.slapEnv += amp * 0.5;
+        this.slapTail += amp * 0.5;
+      }
+      if (this.slapTail > 1e-4) {
+        // A crack as the run snaps tight, then the links chattering against the guides.
+        const src = white * (this.slapEnv + this.slapTail);
+        slap = this.linksLp.run(this.links[0].run(src) * 0.8 + this.links[1].run(src) + this.links[2].run(src) * 0.6);
+        this.slapEnv *= 1 - 1250 / sr;
+        this.slapTail *= 1 - 150 / sr;
+      }
       let bangs = 0;
       for (let c = 0; c < cylinders; c++) {
         const f = s.fireAt[c] + 8;
@@ -284,7 +311,7 @@ export class Synth {
       const fan = this.fanAmp * (hiss * 0.05 + Math.sin(this.fanPh * TAU) * 0.012);
 
       const top = 1 + 0.9 * s.coversOff;
-      let y = ex * 0.62 + intake * 0.5 + (tick * 0.55 + thud * 0.42 + chain) * top + rattle * 0.5 + slip + ping * 0.5 + starter + fan;
+      let y = ex * 0.62 + intake * 0.5 + (tick * 0.55 + slap * 0.22 + thud * 0.42 + chain) * top + rattle * 0.5 + slip + ping * 0.5 + starter + fan;
 
       const hp = y - this.dcX + 0.9975 * this.dcY;
       this.dcX = y;

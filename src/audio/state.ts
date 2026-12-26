@@ -49,6 +49,7 @@ export function synthState(e: Engine, volume: number, coversOff: number): SynthS
     fireAt: spec.fireAt,
     tone: spec.sound,
     ticks,
+    slaps: e.chainSlaps(),
     throttle: e.controls.throttle,
     silencer: e.fitted.silencer,
     headers: e.fitted.headers,

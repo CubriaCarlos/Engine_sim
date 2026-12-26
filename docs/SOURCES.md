@@ -36,6 +36,12 @@ the same shaft, 50-tooth starter driven gear.
 - Top speed: https://motorcyclenews.com/bike-reviews/honda/cb500
 - Clutch springs: https://www.sfpartsltd.co.uk/honda-cb500-1994-2003-ebc-clutch-kit-friction-plates-springs-and-gasket.html
 
+Measured on the owner's CB500, from a phone recording of 26 December 2026 (method in `docs/noise-hunt/`):
+- Gear whine 37.99 times per crank turn at 3,960 rpm, against 38 teeth on the primary drive gear.
+- Warm idle 1,120 to 1,200 rpm, cold on the choke about 1,310.
+- A tick once per cycle at 530 to 605 degrees after cylinder 1 fires, 14 dB over the background above 5.5 kHz, at least 7 dB louder warm than cold.
+- Its valve timing was looked for and not found.
+
 ## CBR600F3 (PC31)
 
 | Figure | Value |

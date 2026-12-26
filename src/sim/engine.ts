@@ -1,5 +1,6 @@
 import { CB500 } from '../engines/cb500/spec';
 import { Cams } from './cam';
+import { chainSnaps, type Snap } from './chain';
 import { DEG, TAU, type EngineData, type EngineSpec, type Side } from './spec';
 import { allFitted, stockTune, type Controls, type Fitted, type Tune } from './tune';
 
@@ -170,6 +171,7 @@ export class Engine {
 
   readonly cyl: Cylinder[];
   readonly cams: Cams;
+  private readonly snaps: Snap[];
   collM: number;
   collT = T_AMB;
   collP = P_ATM;
@@ -242,6 +244,7 @@ export class Engine {
     this.fitted = allFitted(spec);
     this.cyl = spec.fireAt.map((_, i) => new Cylinder(i, spec));
     this.cams = new Cams(spec.valves);
+    this.snaps = chainSnaps(spec, this.cams);
     this.collM = (P_ATM * spec.gas.vCollector) / (R * T_AMB);
     this.aCarb = (Math.PI / 4) * spec.carb.bore * spec.carb.bore;
     this.ratio = spec.cvt?.low ?? spec.primary;
@@ -288,6 +291,14 @@ export class Engine {
   /** Loudness of each valve closing up its lash, relative to a healthy one. */
   tick(c: number, side: Side, k: number): number {
     return this.cams.takeUpVelocity(side, this.hotLash(c, side, k)) * this.omega * 0.5;
+  }
+
+  /** Where a slack cam chain snaps tight, and how hard: nothing as long as the tensioner can hold what the cams throw at it. */
+  chainSlaps(): { at: number; amp: number }[] {
+    const hold = 1 - this.tune.chainWear;
+    // Thick oil between links and guides softens it. Set from a recording of a CB500 warming up, where it grew by 7.5 dB.
+    const hush = 1 - 0.7 * clamp((355 - this.tOil) / 50, 0, 1);
+    return this.snaps.filter((s) => s.push > hold).map((s) => ({ at: s.at, amp: (s.push - hold) * hush * Math.min(3, this.omega / 125) }));
   }
 
   /** Butterfly angle from fully shut, rad. */
