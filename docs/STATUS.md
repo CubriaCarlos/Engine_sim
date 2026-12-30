@@ -1,19 +1,29 @@
 # Status
 
-Five engines on one simulator, 26 December 2026. Tests: 362 passing, the shared ones on every engine. Under git, not on GitHub yet.
+Six engines on one simulator, 26 December 2026. Tests: 445 passing, the shared ones on every engine. On GitHub in a private repository.
 
 ## Engines
 | Folder in `src/engines/` | Layout | Parts | Data quality |
 |---|---|---|---|
 | `cb500` (PC26) | twin, 180° crank, 499 cc, carburettors | 61 | mostly service figures |
 | `cbr600f3` (PC31) | four, flat crank, 1-2-4-3, 599 cc, carburettors | 60, no balancer or separate primary gear, but an oil cooler | headline figures sourced, most settings estimated |
+| `cbf600n` (PC38) | the F3's four, detuned, 599 cc, carburettors | 59, no oil cooler | figures, teeth, jets and clearances sourced, cams and positions estimated |
 | `vtr1000f` (SC36) | 90° V-twin, one crank pin, 996 cc, carburettors | 77, each cylinder with its own head | service manual |
 | `vfr800` (RC46-2) | 90° V4, 180° crank, VTEC, 782 cc, injection | 73 | service manual, but fuel pressure and clutch plate count estimated |
 | `ps125i` (JF17) | flat single, SOHC with rockers, 125 cc, injection, belt drive | 46, most of them its own drawings | service manual of the SH125i, which has the same engine |
 
-The carburetted CB600F Hornet and CBF600 are built on the F3's engine, but the model and its tune are the F3's. They would
-each need their own folder with their own cams, compression, carburettors and exhaust. The later injected CBF600 is a
-different engine (67 × 42.5 mm).
+The carburetted CB600F Hornet is built on the F3's engine too, and would need its own folder with its own cams, compression, carburettors
+and exhaust. `cbf600n` is the nearest start: it already has the Hornet's airbox. The CBF600 of 2008, injected, is a different engine (67 × 42.5 mm).
+
+### CBF600N
+- **Shared with the F3, not copied:** castings, crank, clutch and gearbox come from the F3's layout and wording. By Honda's part numbers the
+  gearbox really is the same, tooth for tooth, and so is the final drive. What differs behind it is the chain, eight links longer, and the disc.
+- **Its own:** 11.6:1, softer cams, 34 mm carburettors, the Hornet's airbox behind them, four-into-two-into-one exhaust with
+  catalysts, no oil cooler, 11,500 redline.
+- **Estimated:** cam timing and lift, exhaust valve size, rev limit, pilot screw, float height, needle clip, full scale of the rev counter, which cylinders
+  share a pipe, and where airbox and pipes sit. No drawing or photograph was measured for them.
+- **An old bug it brought to light, fixed for all engines:** while the crank slowed, a cylinder could end the same cycle twice. The second one had no work and no
+  filling, so Symptoms could blame a healthy cylinder for a moment and Measure could flash a zero.
 
 ### Cam chain slack
 - **New fault, on every engine:** a tired cam chain tensioner. Past full lift the valve springs push the cams ahead of their chain. What the
@@ -27,7 +37,7 @@ different engine (67 × 42.5 mm).
   gears do sing at 38 and 76 per crank turn, as a band of noise and not as a pure tone.
 
 ### Pedals
-- **Drawn on the four bikes:** the gear pedal on the left with its rod, shaft, claw and the sprung roller that holds each gear, and the
+- **Drawn on every bike with gears:** the gear pedal on the left with its rod, shaft, claw and the sprung roller that holds each gear, and the
   brake pedal on the right. It pulls a rod to the CB500's drum, and pushes a master cylinder on the others. Each turns on a footrest. The
   scooter has no pedals, so its drum got the arm and cable that the lever on the bars pulls.
 - **They move with the controls and the mouse works them.** Drag the gear pedal up or down to change gear, hold the brake to brake. The
@@ -41,7 +51,7 @@ different engine (67 × 42.5 mm).
 - The bottom rear corner of the four lower crankcases is a little fuller, to make room for the gear change shaft.
 
 ### Gearbox, chain and back wheel
-- **Drawn on the four bikes:** both gearbox shafts with all twelve gears, selector drum and three forks, sprockets, chain, swingarm, brake
+- **Drawn on every bike with gears:** both gearbox shafts with all twelve gears, selector drum and three forks, sprockets, chain, swingarm, brake
   and back wheel. The VFR has its single-sided arm, with the wheel coming off to the right. The scooter has no gearbox, so it got its wheel
   and drum brake, on the last shaft of the gears it already had.
 - **It moves with the ride.** Changing gear turns the drum, the drum pushes a fork, and the fork slides a gear until its dogs lock into the
@@ -58,7 +68,7 @@ different engine (67 × 42.5 mm).
 - Wheels now have the size of the real tyre. That makes the CB500's 20 mm larger in radius and costs it 0.2 s to 100 km/h.
 
 ### Gears and riding
-- The four bikes have their whole gearbox, on the road and on the stand, neutral between first and second. Keys and clickable gears are in
+- The bikes have their whole gearbox, on the road and on the stand, neutral between first and second. Keys and clickable gears are in
   `README.md`. The scooter has brakes and a road, and no gears to change.
 - `src/sim/rider.ts` works the clutch and throttle through each change unless the lever is already held in, and feeds the clutch out
   when pulling away. It refuses a gear that would take the engine past its limiter.
@@ -70,6 +80,7 @@ different engine (67 × 42.5 mm).
 |---|---|---|---|
 | CB500 | 188 | 193 | 5.7 s |
 | CBR600F3 | 235 | 233 to 237 | 4.5 s |
+| CBF600N | 201 | 200, and 210 for the half-faired S | 4.9 s |
 | VTR1000F | 244 | 246 | 4.2 s |
 | VFR800 | 242 | 240 | 4.1 s |
 
@@ -135,6 +146,12 @@ recordings are not of these engines.
 | Peak torque | 58 Nm from 10,800 to 11,800 | 64 Nm at 10,500 |
 | Warm idle | about 1,245 rpm | none found, 1,200 ± 100 assumed |
 
+| CBF600N | Simulated | Published |
+|---|---|---|
+| Peak power | 59 kW around 10,300 to 10,600 | 57 kW at 10,500 |
+| Peak torque | 57 Nm from 8,000 to 8,500 | 58 Nm at 8,000 |
+| Warm idle | about 1,310 rpm | 1,300 ± 100 |
+
 | VTR1000F | Simulated | Published |
 |---|---|---|
 | Peak power | 80 kW at 9,100 | 80.2 kW at 9,000 |
@@ -155,7 +172,7 @@ recordings are not of these engines.
 | Flat out | 98 km/h | none looked up |
 
 The VTR's torque is 9% low and peaks 1,000 rpm late, for the same reason as below. All three had their gas path tuned to the
-published power, as the F3 did, so that figure agreeing proves little.
+published power, as the F3 and CBF600N did, so that figure agreeing proves little.
 
 The CB500's power is roughly 8% low and the F3's torque 9% low, with a dip to 50 Nm around 8,500. The gas path has no
 tuned-length wave effects, which is the likely missing part. The F3's power agrees because its gas path was tuned until it
@@ -170,6 +187,8 @@ would settle nearly all of them: edit `src/engines/cb500/spec.ts` and the matchi
 and steel plates, coils, and the position of nearly everything. Its clearances and idle are plausible, not
 Honda's: do not set a real engine by them. An F3 workshop manual is the most useful thing to find next. Then edit
 `src/engines/cbr600f3/spec.ts`, and take the settled ones out of its `est` list so the page stops calling them estimates.
+
+**CBF600N.** The list under its heading above, and what it takes from the F3: rod, bore spacing, steel plates, clutch springs, coils and weight.
 
 **VTR1000F.** Rod length, exhaust valve size, cam base circle, tolerance on the clearances, rev limit, fan temperatures, full
 advance, clutch spring count, oil pump, cam and starter gear teeth, where the cam chain tensioners and oil filter sit.
@@ -187,7 +206,7 @@ alternator are on.
 `docs/SOURCES.md`. Tooth counts no parts list gave were worked out from the printed ratios. Estimated: the CB500's chain length and
 brake drum, the VTR's rear disc, the distance between the gearbox shafts, the order of the gears along them, where each swingarm pivots
 and its shape, wheel spokes, where the pedals sit and how far they move, how much of a stop the front brake does (70%), what a back wheel
-weighs at the tread (2.2% of the bike) and how freely it turns in the air. Which gears slide and which spin freely was read off a Honda CBR1000RR drawing and assumed for all four.
+weighs at the tread (2.2% of the bike) and how freely it turns in the air. Which gears slide and which spin freely was read off a Honda CBR1000RR drawing and assumed for all of them.
 
 ## Simplifications to know about
 - There is no shock absorber, and the swingarm does not move. The chain has no slack. When the shake is turned up, the engine moves and the
@@ -204,12 +223,14 @@ weighs at the tread (2.2% of the bike) and how freely it turns in the air. Which
 - Shapes follow the parts drawings and known dimensions, but castings are drawn by eye.
 - The F3's double valve springs are drawn as one, and all four of its carburettors have the same main jet. A tuner's guide
   says the inner two take a jet two sizes larger.
+- The CBF600N has a #102 main jet in two carburettors and a #105 in the other two. The physics uses #102 for all four.
+- The CBF600N's dial reads some 500 rpm high at the top, by a road test. The one on the page does not.
 - The F3 needs about 0.8 s on the starter to catch, the CB500 0.6 s.
 - The VTR's rear carburettor has a bigger main jet (#178) than the front (#175). The physics uses the front one for both.
 - A hydraulic clutch lever feels the same as a cable, minus the free play. Nothing leaks and nothing needs bleeding.
 - The VFR's fuelling has no oxygen sensor and no separate map for the two valve modes. It meters by air flow.
 - The scooter's variator follows engine speed and throttle, not the forces on each roller. Roller weight and belt width shift it.
-- What still assumes an engine like these five: a crank pin for each cylinder at its firing angle, throttle and exhaust pipe for each
+- What still assumes an engine like these six: a crank pin for each cylinder at its firing angle, throttle and exhaust pipe for each
   cylinder, chain-driven cams. A crossplane crank should work as data, untried. Two-strokes, air cooling and gear-driven cams would not.
 - Rocking from a mistimed balancer is exaggerated more than other shake, because in millimetres it is tiny.
 - The audio worklet is loaded from a `data:` address because browsers refuse `blob:` ones on pages opened from disk.

@@ -2,6 +2,7 @@ import type { Assembly, System } from '../scene/assembly';
 import type { EngineSpec } from '../sim/spec';
 import type { ViewPreset } from '../ui/views';
 import { cb500 } from './cb500';
+import { cbf600n } from './cbf600n';
 import { cbr600f3 } from './cbr600f3';
 import { ps125i } from './ps125i';
 import type { EngineId } from './specs';
@@ -20,4 +21,4 @@ export interface EngineModel {
 }
 
 /** Every engine that can go on the bench. The page opens on the CB500 unless its address ends in `?engine=<id>`. */
-export const ENGINES: Record<EngineId, EngineModel> = { cb500, cbr600f3, vtr1000f, vfr800, ps125i };
+export const ENGINES: Record<EngineId, EngineModel> = { cb500, cbr600f3, cbf600n, vtr1000f, vfr800, ps125i };

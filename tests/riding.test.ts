@@ -7,7 +7,7 @@ import type { EngineSpec } from '../src/sim/spec';
 import { crank, EVERY, warm } from './helpers';
 
 /** Top speed in road tests, km/h. None found for the scooter. */
-const TOP: Record<EngineId, [number, number] | null> = { cb500: [180, 194], cbr600f3: [228, 242], vtr1000f: [238, 252], vfr800: [232, 246], ps125i: null };
+const TOP: Record<EngineId, [number, number] | null> = { cb500: [180, 194], cbr600f3: [228, 242], cbf600n: [193, 207], vtr1000f: [238, 252], vfr800: [232, 246], ps125i: null };
 
 const kmh = (e: Engine) => e.roadSpeed * 3.6;
 

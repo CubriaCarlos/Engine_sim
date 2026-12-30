@@ -63,7 +63,14 @@ describe.each(EVERY)('%s', (_, spec: EngineSpec) => {
       ['camChain', 'cam chain'],
       ['tightEx', spec.cylinders > 1 ? 'exhaust valve on cylinder 1 is not closing' : 'exhaust valve is not closing'],
     ].filter(([id]) => faultsOf(spec).some(([has]) => has === id)))('%s shows at idle', (id, text) => {
-      expect(signs(withFault(id))).toContain(text);
+      // Most of a second, not one instant: a lean engine hunts, and at the bottom of a swing it is too slow to judge.
+      const e = withFault(id);
+      let seen = 0;
+      for (let i = 0; i < 60; i++) {
+        run(e, 1 / 60);
+        if (signs(e).includes(text)) seen++;
+      }
+      expect(seen, signs(e)).toBeGreaterThan(30);
     });
 
     it.runIf(spec.clutch)('slipping clutch shows under load', () => {

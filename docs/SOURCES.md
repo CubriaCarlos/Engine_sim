@@ -83,6 +83,53 @@ Only weakly sourced, so shown as estimated: float height 13.7 mm, pilot screw 2.
   https://issues.cycleworld.com/article/1995/4/1/supersport-shootout
 - Jetting: https://cdn.vividracing.com/file/vr/1979/2022/1157_install_guide.pdf
 
+## CBF600N (PC38), 2004, on carburettors
+
+| Figure | Value |
+|---|---|
+| Bore × stroke | 65 × 45.2 mm, 599 cc, 11.6:1 |
+| Layout | the CBR600F3's: flat crank, DOHC, 16 valves |
+| Output | 57 kW (78 PS) at 10,500, 58 Nm at 8,000 |
+| Red zone | from 11,500 on the dial, which is really 11,000 |
+| Idle | 1,300 ± 100 rpm |
+| Valve clearance, cold | intake 0.16, exhaust 0.22, both ± 0.03 mm |
+| Carburettors | four Keihin VP, 34 mm, main #102 and #105, slow #40 |
+| Primary, final | 82/44 = 1.864, 43/15 = 2.866 |
+| Gears | 41/14, 33/16, 28/17, 26/19, 24/20, 25/23, the same teeth as the F3 |
+| Back end | 525 chain with 116 links, tyre 160/60-17, 240 mm disc |
+| Oil pump, cam chain | 26-tooth sprocket driving 25, 34-tooth cam sprockets, 116 links |
+| Starter gears | 47-tooth driven gear, 47/10 reduction |
+| Exhaust | stainless, a catalyst at each of two junctions and a third in the silencer, air injection |
+| Plug | NGK CR9EH-9, 0.9 mm |
+| Oil, coolant | 3.5 l, 3.8 with filter, 2.35 l coolant |
+| Weight | 215 kg with fluids, 191 dry |
+| Top speed | 200 km/h for the N, 210 measured for the half-faired S |
+
+What it shares with other Hondas, going by the part numbers: gearbox, clutch discs and intake valves with the CBR600F3 (MAL), airbox
+with the 2003 Hornet (MBZ-G00). Its own (MER): both camshafts, exhaust valves, carburettors, exhaust. The parts list has no oil cooler. MOTORRAD
+says intake ports and valve timing were changed for it.
+
+Where sources disagree:
+- Final drive: 43/15 on a specification sheet, in the parts list (front) and in chain kits, 43/16 in MOTORRAD's test.
+- Bore and stroke, and injection: several sheets for "2004" give 67 × 42.5 mm and throttle bodies. That is the 2008 engine.
+- Dry weight: 191 to 218 kg. The N without ABS is 215 kg with fluids in two sources.
+- Which cylinders have the #105 jets: not found.
+
+From the Hornet, which shares the engine: thermostat 80 to 84 °C, full at 95 (2003 manual), nine friction plates, and weakly the
+float height of 13.7 mm. The Hornet's valves pass 1 mm at 15° before top, 36° after bottom, 38° before bottom and 7° after top. The CBF's cams
+are different ones and no figures for them turned up.
+
+- Road test with measurements: https://www.motorradonline.de/naked-bike/top-test-honda-cbf-600-pauschal-angebot/
+  and first ride: https://www.motorradonline.de/naked-bike/fahrbericht-honda-cbf-600-s-all-inclusive/
+- Catalysts: https://www.motorradonline.de/naked-bike/exklusiv-fahrbericht-honda-cbf-600-s-die-volks-honda/
+- Specifications and ratios: https://www.totalmotorcycle.com/motorcyclespecshandbook/honda/2004-honda-CBF600
+- Weight and top speed: https://bikez.com/motorcycles/honda_cbf_600_n_2004.php and https://en.wikipedia.org/wiki/Honda_CBF600
+- Clearances, idle, plug, fluids, chain links (read from a search result, the page itself was not opened):
+  https://www.louis.de/bike-database/honda-cbf-600-abs/pc38/1159
+- Parts lists, for teeth, jets and part numbers: https://www.bike-parts-honda.com/honda-motorcycle/600-MOTO/CBF/2004/CBF600N4/2150
+- Cams and valves against the Hornet's, from a forum: https://www.bikechatforums.com/viewtopic.php?t=293031
+- Hornet manual (also from a search result): https://www.scribd.com/document/317677353/Honda-Hornet-CB600F-2003-2006-manual-pdf
+
 ## VTR1000F Firestorm (SC36), 1997
 
 | Figure | Value |

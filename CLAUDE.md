@@ -1,9 +1,9 @@
 # Engine simulator
 
-Interactive 3D engines on a bench: Honda CB500 (twin), CBR600F3 (four), VTR1000F (V-twin), VFR800 VTEC (V4, injected) and
+Interactive 3D engines on a bench: Honda CB500 (twin), CBR600F3 (four), CBF600N (the same four, softer), VTR1000F (V-twin), VFR800 VTEC (V4, injected) and
 PS125i (scooter, injected, belt drive). The user runs one, strips it, mis-adjusts it, and hears, feels and sees the result.
 The page opens on the CB500; the picker or `?engine=<id>` changes it.
-The four bikes ride through all their gears, with gearbox, chain and back wheel drawn and turning. The scooter has a belt.
+The five bikes ride through all their gears, with gearbox, chain and back wheel drawn and turning. The scooter has a belt.
 
 Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is next.
 `docs/SOURCES.md` has the factory figures and where each came from.
@@ -29,7 +29,8 @@ Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is 
 
 ## Layout
 - `src/engines/<id>/` – everything that belongs to one engine: `spec.ts` (physics data), `layout.ts` (coordinates),
-  `index.ts` (picker label, part wording, views, builders) and, if it needs drawings of its own, `parts.ts`
+  `index.ts` (picker label, part wording, views, builders) and, if it needs drawings of its own, `parts.ts`.
+  `cbf600n` has the F3's castings: it starts from `F3_BASICS`, `f3Shapes` and `F3_TEXT`, so a change to those reaches both
 - `src/engines/specs.ts` – `SPECS`, physics only, for tests and command-line tools. `src/engines/index.ts` – `ENGINES`,
   the full models for the page. TypeScript complains if an engine is in one and not the other
 - `src/sim/` – pure physics, no DOM and no Three.js, any number of cylinders. `spec.ts` says what an engine must supply;

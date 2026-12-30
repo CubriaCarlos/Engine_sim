@@ -8,6 +8,7 @@ import { average, crank, EVERY, run, warm } from './helpers';
 const DYNO: Record<EngineId, { kw: [number, number]; rpm: [number, number]; brakes: number[] }> = {
   cb500: { kw: [37, 45], rpm: [8500, 10400], brakes: [0.75, 0.6, 0.5, 0.42] },
   cbr600f3: { kw: [68, 78], rpm: [11300, 13000], brakes: [0.5, 0.42, 0.36, 0.32] },
+  cbf600n: { kw: [53, 61], rpm: [9700, 11300], brakes: [0.62, 0.52, 0.46, 0.42] },
   vtr1000f: { kw: [76, 85], rpm: [8300, 9700], brakes: [0.8, 0.7, 0.65, 0.6] },
   vfr800: { kw: [76, 85], rpm: [9500, 11500], brakes: [0.9, 0.72, 0.6, 0.55] },
   ps125i: { kw: [9, 11], rpm: [8300, 9700], brakes: [0.5, 0.4, 0.35, 0.3] },
@@ -81,6 +82,25 @@ describe.each(EVERY)('%s', (id, spec: EngineSpec) => {
       run(e, 3);
       expect(e.rpm).toBeGreaterThan(spec.redline);
       expect(e.rpm).toBeLessThan(spec.revLimit + 600);
+    });
+    it('counts a cycle once when the crank slows as it ends', () => {
+      const e = warm(undefined, spec);
+      Object.assign(e.controls, { load: 'dyno', brake: 2 });
+      const [c] = e.cyl;
+      const dt = 1e-5;
+      let ends = 0;
+      let { imep } = c;
+      Object.defineProperty(c, 'imep', { get: () => imep, set: (v) => ((imep = v), ends++) });
+      // One step short of the end, by so little that slowing down leaves it just this side.
+      e.theta = 360 - (e.omega * dt * 180) / Math.PI + 1e-9;
+      c.counted = false;
+      const { omega } = e;
+      e.advanceTime(dt);
+      expect(e.omega).toBeLessThan(omega);
+      expect(e.theta).toBeLessThan(360);
+      e.advanceTime(dt);
+      expect(e.theta).toBeGreaterThan(360);
+      expect(ends).toBe(1);
     });
     it('drops a cylinder when its plug is out', () => {
       const e = warm(undefined, spec);

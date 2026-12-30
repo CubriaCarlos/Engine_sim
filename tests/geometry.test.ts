@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CB500_LAYOUT } from '../src/engines/cb500/layout';
+import { CBF600N_LAYOUT } from '../src/engines/cbf600n/layout';
 import { CBR600F3_LAYOUT } from '../src/engines/cbr600f3/layout';
 import { PS125I_LAYOUT } from '../src/engines/ps125i/layout';
 import { SPECS, type EngineId } from '../src/engines/specs';
@@ -16,7 +17,7 @@ import { DEG, type EngineSpec, type Side } from '../src/sim/spec';
 import { EVERY, on } from './helpers';
 
 const LAYOUTS: Record<EngineId, Layout> = {
-  cb500: CB500_LAYOUT, cbr600f3: CBR600F3_LAYOUT, vtr1000f: VTR1000F_LAYOUT, vfr800: VFR800_LAYOUT, ps125i: PS125I_LAYOUT,
+  cb500: CB500_LAYOUT, cbr600f3: CBR600F3_LAYOUT, cbf600n: CBF600N_LAYOUT, vtr1000f: VTR1000F_LAYOUT, vfr800: VFR800_LAYOUT, ps125i: PS125I_LAYOUT,
 };
 
 /** Cycle angles at which the service manual has the valves pass 1 mm of lift: intake opens, shuts, exhaust opens, shuts. */
@@ -29,6 +30,7 @@ const AT_1MM: [EngineId, number, number, number, number][] = [
 /** Gearbox ratios as the makers print them. */
 const RATIOS: [EngineId, number[]][] = [
   ['cb500', [3.461, 2.235, 1.75, 1.478, 1.28, 1.13]],
+  ['cbf600n', [2.928, 2.062, 1.647, 1.368, 1.2, 1.086]],
   ['vtr1000f', [2.733, 1.812, 1.428, 1.206, 1.08, 0.961]],
   ['vfr800', [2.846, 2.062, 1.578, 1.291, 1.111, 0.965]],
 ];
@@ -38,6 +40,7 @@ describe('published figures', () => {
   it.each(([
     ['cb500', 499, 10.5, 1.947],
     ['cbr600f3', 600, 12, 1.864],
+    ['cbf600n', 600, 11.6, 1.864],
     ['vtr1000f', 996, 9.4, 1.682],
     ['vfr800', 782, 11.6, 1.939],
     ['ps125i', 125, 11, 1],

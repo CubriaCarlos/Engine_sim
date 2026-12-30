@@ -1,12 +1,12 @@
 # Engines on the bench
 
-Honda engines, with gearbox and back wheel, that you can start, strip and get wrong, in 3D, with sound: the 1995 CB500 twin, the 1995 CBR600F3 four, the 1997
-VTR1000F Firestorm V-twin, the 2002 VFR800 VTEC V4 and the 2007 PS125i scooter.
+Honda engines, with gearbox and back wheel, that you can start, strip and get wrong, in 3D, with sound: the 1995 CB500 twin, the 1995 CBR600F3 four, the 2004
+CBF600N built on it, the 1997 VTR1000F Firestorm V-twin, the 2002 VFR800 VTEC V4 and the 2007 PS125i scooter.
 
 **To use it:** open `dist/index.html` in Chrome or Edge. It is a single file and needs no internet.
 
 **To change engine:** use the buttons at the top left. Adding `?engine=vfr800` to the page's address opens that one
-directly (`cb500`, `cbr600f3`, `vtr1000f`, `vfr800`, `ps125i`). Changing engine puts everything back together.
+directly (`cb500`, `cbr600f3`, `cbf600n`, `vtr1000f`, `vfr800`, `ps125i`). Changing engine puts everything back together.
 
 **To share it:** send that one file. Nothing else in this folder is needed to use it.
 

@@ -104,6 +104,8 @@ export class Cylinder {
   xb = 0;
   sparkAt = 0;
   sparked = false;
+  /** This cycle's results are in. */
+  counted = false;
 
   /** Cycle results. */
   afr = 0;
@@ -597,7 +599,10 @@ export class Engine {
       c.peakP = c.p;
       c.peakAt = cyc > 360 ? cyc - 720 : cyc;
     }
-    if (cyc < 360 && next >= 360) {
+    // While it slows down the crank falls a hair short of `next`, and would pass the end of the cycle twice.
+    if (cyc > 60 && cyc < 300) c.counted = false;
+    if (!c.counted && cyc < 360 && next >= 360) {
+      c.counted = true;
       c.imep = c.work / sp.vSwept;
       c.lastPeak = c.peakP;
       c.lastPeakAt = c.peakAt;

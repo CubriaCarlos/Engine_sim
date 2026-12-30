@@ -1,17 +1,18 @@
 import type { P2, P3 } from '../../scene/kit';
-import { layout } from '../../scene/layout';
+import { layout, type Basics, type Measured, type Shapes } from '../../scene/layout';
 import { CBR600F3 } from './spec';
 
 /*
  * No drawing with dimensions turned up, so positions are est. from photographs and the published bore, stroke and gears.
  * Left to right: alternator, crank between five main bearings, primary gear in the last web, cam chain, pulse rotor.
+ * `F3_BASICS` and `f3Shapes` are also the start of the CBF600N, whose castings are the same.
  */
 const FRONT: P2[] = [[72, 0], [84, 14], [80, 26], [-16, 81]];
 const TOE: P2[] = [[40, -74], [62, -56], [72, -28], [72, 0]];
 const UPPER: P2[] = [...FRONT, [-30, 64], [-52, 50], [-64, 46], [-124, 46], [-138, 55], [-192, 55], [-218, 30], [-223, 0]];
 const LOWER: P2[] = [[-223, 0], [-220, -26], [-206, -70], [-168, -95], [40, -95], [62, -60], [72, -28], [72, 0]];
 
-export const CBR600F3_LAYOUT = layout(CBR600F3, {
+export const F3_BASICS: Basics = {
   TILT_DEG: 30,
   CROWN_H: 26,
   MODULE: 1.75,
@@ -20,7 +21,9 @@ export const CBR600F3_LAYOUT = layout(CBR600F3, {
   VALVE_DZ: { in: 13.4, ex: 13 },
   IDLER_DEG: 125,
   MOTOR_DEG: 150,
-}, ({ CLUTCH_X, CYL_Z, IDLER, MOTOR, OIL_PUMP, up }) => {
+};
+
+export function f3Shapes({ CLUTCH_X, CYL_Z, IDLER, MOTOR, OIL_PUMP, up }: Measured): Shapes {
   // The big ends sweep 56 mm, so the walls either side of the gearbox bay open wide around the crank.
   const holes: P2[] = [[0, 58], [CLUTCH_X, 22], [CLUTCH_X - 58, 24]];
   const nose = { x: 0, y: -4, r: 53 };
@@ -118,4 +121,6 @@ export const CBR600F3_LAYOUT = layout(CBR600F3, {
       clutchCable: [[-66, 107, 164], [-40, 112, 178], [6, 146, 192], [50, 230, 194], [70, 330, 184]],
     },
   };
-});
+}
+
+export const CBR600F3_LAYOUT = layout(CBR600F3, F3_BASICS, f3Shapes);
