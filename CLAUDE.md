@@ -10,7 +10,8 @@ Read `docs/STATUS.md` first: what works, what is estimated, known gaps, what is 
 
 ## Commands
 - `npm run dev` – dev server
-- `npm run build` – typecheck + single self-contained `dist/index.html` (opens from disk, no server)
+- `npm run build` – typecheck + single self-contained `dist/index.html` (opens from disk, no server).
+  `.github/workflows/pages.yml` runs it on every push to `main` and publishes the result at https://cubriacarlos.github.io/Engine_sim/
 - `npm test` – physics, riding, geometry and diagnosis tests on every engine side by side, about 50 s. `npm test -- --project vfr800`
   runs one engine. Vitest fails to load if the shell's
   folder is spelt with a lowercase `c:`

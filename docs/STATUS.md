@@ -1,6 +1,7 @@
 # Status
 
-Six engines on one simulator, 26 December 2026. Tests: 445 passing, the shared ones on every engine. On GitHub in a private repository.
+Six engines on one simulator, 26 December 2026. Tests: 445 passing, the shared ones on every engine. On GitHub, which publishes `main` at
+https://cubriacarlos.github.io/Engine_sim/.
 
 ## Engines
 | Folder in `src/engines/` | Layout | Parts | Data quality |
